@@ -1,15 +1,23 @@
 package tg.univlome.locationdevoiture.ui.auth
 
+import androidx.compose.animation.animateContentSize
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.foundation.background
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -19,7 +27,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import tg.univlome.locationdevoiture.ui.components.*
 
 /**
- * Écran d'inscription
+ * Écran d'inscription magnifique et extravagant
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -47,236 +55,310 @@ fun RegisterScreen(
         }
     }
 
-    Scaffold(
-        topBar = {
-            TopAppBar(
-                title = { Text("Créer un compte") },
-                navigationIcon = {
-                    IconButton(onClick = onBackClick) {
-                        Icon(Icons.Default.ArrowBack, contentDescription = "Retour")
+    val isDarkTheme = isSystemInDarkTheme()
+
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(
+                brush = Brush.verticalGradient(
+                    colors = if (isDarkTheme) {
+                        listOf(
+                            Color(0xFF1A1A1A),
+                            Color(0xFF2A2A2A)
+                        )
+                    } else {
+                        listOf(
+                            Color(0xFFF5F5F5),
+                            Color(0xFFFFFFFF)
+                        )
                     }
-                }
+                )
             )
-        }
-    ) { paddingValues ->
+    ) {
         Column(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(paddingValues)
-                .verticalScroll(rememberScrollState())
-                .padding(24.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
         ) {
-            Text(
-                text = "Rejoignez-nous pour louer votre véhicule idéal",
-                style = MaterialTheme.typography.bodyLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Prénom
-            OutlinedTextField(
-                value = firstName,
-                onValueChange = { firstName = it },
-                label = { Text("Prénom *") },
-                leadingIcon = {
-                    Icon(Icons.Default.Person, contentDescription = null)
-                },
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Text,
-                    imeAction = ImeAction.Next
-                ),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Nom
-            OutlinedTextField(
-                value = lastName,
-                onValueChange = { lastName = it },
-                label = { Text("Nom *") },
-                leadingIcon = {
-                    Icon(Icons.Default.Person, contentDescription = null)
-                },
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Text,
-                    imeAction = ImeAction.Next
-                ),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Email
-            OutlinedTextField(
-                value = email,
-                onValueChange = { email = it },
-                label = { Text("Email *") },
-                leadingIcon = {
-                    Icon(Icons.Default.Email, contentDescription = null)
-                },
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Email,
-                    imeAction = ImeAction.Next
-                ),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Téléphone
-            OutlinedTextField(
-                value = phone,
-                onValueChange = { phone = it },
-                label = { Text("Téléphone *") },
-                leadingIcon = {
-                    Icon(Icons.Default.Phone, contentDescription = null)
-                },
-                modifier = Modifier.fillMaxWidth(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Phone,
-                    imeAction = ImeAction.Next
-                ),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Mot de passe
-            OutlinedTextField(
-                value = password,
-                onValueChange = { password = it },
-                label = { Text("Mot de passe *") },
-                leadingIcon = {
-                    Icon(Icons.Default.Lock, contentDescription = null)
-                },
-                trailingIcon = {
-                    IconButton(onClick = { passwordVisible = !passwordVisible }) {
-                        Icon(
-                            if (passwordVisible) Icons.Default.Visibility
-                            else Icons.Default.VisibilityOff,
-                            contentDescription = if (passwordVisible) "Masquer" else "Afficher"
-                        )
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                visualTransformation = if (passwordVisible) VisualTransformation.None
-                else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Next
-                ),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(8.dp))
-
-            Text(
-                text = "Minimum 8 caractères",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(start = 16.dp)
-            )
-
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Confirmation mot de passe
-            OutlinedTextField(
-                value = confirmPassword,
-                onValueChange = { confirmPassword = it },
-                label = { Text("Confirmer le mot de passe *") },
-                leadingIcon = {
-                    Icon(Icons.Default.Lock, contentDescription = null)
-                },
-                trailingIcon = {
-                    IconButton(onClick = { confirmPasswordVisible = !confirmPasswordVisible }) {
-                        Icon(
-                            if (confirmPasswordVisible) Icons.Default.Visibility
-                            else Icons.Default.VisibilityOff,
-                            contentDescription = if (confirmPasswordVisible) "Masquer" else "Afficher"
-                        )
-                    }
-                },
-                modifier = Modifier.fillMaxWidth(),
-                visualTransformation = if (confirmPasswordVisible) VisualTransformation.None
-                else PasswordVisualTransformation(),
-                keyboardOptions = KeyboardOptions(
-                    keyboardType = KeyboardType.Password,
-                    imeAction = ImeAction.Done
-                ),
-                singleLine = true
-            )
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Checkbox CGU
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Checkbox(
-                    checked = acceptedTerms,
-                    onCheckedChange = { acceptedTerms = it }
-                )
-                Spacer(modifier = Modifier.width(8.dp))
-                Text(
-                    text = "J'accepte les Conditions Générales d'Utilisation",
-                    style = MaterialTheme.typography.bodyMedium
-                )
-            }
-
-            Spacer(modifier = Modifier.height(24.dp))
-
-            // Message d'erreur
-            if (uiState.error != null) {
-                ErrorMessage(message = uiState.error!!)
-                Spacer(modifier = Modifier.height(16.dp))
-            }
-
-            // Bouton d'inscription
-            PrimaryButton(
-                text = "S'inscrire",
-                onClick = {
-                    viewModel.register(
-                        email = email,
-                        password = password,
-                        confirmPassword = confirmPassword,
-                        firstName = firstName,
-                        lastName = lastName,
-                        phone = phone,
-                        acceptedTerms = acceptedTerms
+            // Appbar personnalisée
+            TopAppBar(
+                title = {
+                    Text(
+                        "Créer un compte",
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 },
-                enabled = firstName.isNotBlank() && lastName.isNotBlank() &&
-                        email.isNotBlank() && phone.isNotBlank() &&
-                        password.isNotBlank() && confirmPassword.isNotBlank() &&
-                        acceptedTerms,
-                loading = uiState.isLoading
+                navigationIcon = {
+                    IconButton(onClick = onBackClick) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = "Retour",
+                            tint = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color.Transparent
+                )
             )
 
-            Spacer(modifier = Modifier.height(16.dp))
-
-            // Lien vers la connexion
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.Center,
-                verticalAlignment = Alignment.CenterVertically
+            // Contenu scrollable
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .verticalScroll(rememberScrollState())
+                    .padding(horizontal = 24.dp)
+                    .padding(bottom = 24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = "Vous avez déjà un compte ? ",
-                    style = MaterialTheme.typography.bodyMedium
+                // En-tête
+                AuthHeader(
+                    title = "Prêt à l'aventure ?",
+                    subtitle = "Complétez votre profil pour commencer",
+                    icon = "✨"
                 )
-                TextButtonCustom(
-                    text = "Se connecter",
-                    onClick = onBackClick
+
+                Spacer(modifier = Modifier.height(32.dp))
+
+                // Prénom
+                ModernAuthTextField(
+                    value = firstName,
+                    onValueChange = { firstName = it },
+                    label = "Prénom",
+                    icon = Icons.Default.Person,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
+                    ),
+                    isError = uiState.error != null && firstName.isNotBlank()
                 )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Nom
+                ModernAuthTextField(
+                    value = lastName,
+                    onValueChange = { lastName = it },
+                    label = "Nom",
+                    icon = Icons.Default.Person,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Text,
+                        imeAction = ImeAction.Next
+                    ),
+                    isError = uiState.error != null && lastName.isNotBlank()
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Email
+                ModernAuthTextField(
+                    value = email,
+                    onValueChange = { email = it },
+                    label = "Adresse email",
+                    icon = Icons.Default.Email,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Email,
+                        imeAction = ImeAction.Next
+                    ),
+                    isError = uiState.error != null && email.isNotBlank()
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Téléphone
+                ModernAuthTextField(
+                    value = phone,
+                    onValueChange = { phone = it },
+                    label = "Numéro de téléphone",
+                    icon = Icons.Default.Phone,
+                    modifier = Modifier.fillMaxWidth(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Phone,
+                        imeAction = ImeAction.Next
+                    ),
+                    isError = uiState.error != null && phone.isNotBlank()
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Mot de passe
+                ModernAuthTextField(
+                    value = password,
+                    onValueChange = { password = it },
+                    label = "Mot de passe",
+                    icon = Icons.Default.Lock,
+                    modifier = Modifier.fillMaxWidth(),
+                    visualTransformation = if (passwordVisible) VisualTransformation.None
+                    else PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Password,
+                        imeAction = ImeAction.Next
+                    ),
+                    trailingIcon = {
+                        IconButton(
+                            onClick = { passwordVisible = !passwordVisible },
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                if (passwordVisible) Icons.Default.Visibility
+                                else Icons.Default.VisibilityOff,
+                                contentDescription = null,
+                                tint = if (isDarkTheme) Color(0xFFB0B0B0) else Color(0xFF9E9E9E),
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    },
+                    isError = uiState.error != null && password.isNotBlank()
+                )
+
+                // Indicateur de force du mot de passe
+                if (password.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(12.dp))
+                    PasswordStrengthIndicator(
+                        password = password,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 16.dp)
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Confirmation mot de passe
+                ModernAuthTextField(
+                    value = confirmPassword,
+                    onValueChange = { confirmPassword = it },
+                    label = "Confirmer le mot de passe",
+                    icon = Icons.Default.Lock,
+                    modifier = Modifier.fillMaxWidth(),
+                    visualTransformation = if (confirmPasswordVisible) VisualTransformation.None
+                    else PasswordVisualTransformation(),
+                    keyboardOptions = KeyboardOptions(
+                        keyboardType = KeyboardType.Password,
+                        imeAction = ImeAction.Done
+                    ),
+                    trailingIcon = {
+                        IconButton(
+                            onClick = { confirmPasswordVisible = !confirmPasswordVisible },
+                            modifier = Modifier.size(24.dp)
+                        ) {
+                            Icon(
+                                if (confirmPasswordVisible) Icons.Default.Visibility
+                                else Icons.Default.VisibilityOff,
+                                contentDescription = null,
+                                tint = if (isDarkTheme) Color(0xFFB0B0B0) else Color(0xFF9E9E9E),
+                                modifier = Modifier.size(20.dp)
+                            )
+                        }
+                    },
+                    isError = password != confirmPassword && confirmPassword.isNotEmpty()
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Message d'erreur animé
+                if (uiState.error != null) {
+                    Card(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .animateContentSize(
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                                    stiffness = Spring.StiffnessLow
+                                )
+                            ),
+                        colors = CardDefaults.cardColors(
+                            containerColor = if (isDarkTheme) Color(0xFF5F2C2C) else Color(0xFFFFEBEE)
+                        ),
+                        shape = MaterialTheme.shapes.medium
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Text(
+                                "⚠️",
+                                modifier = Modifier.padding(end = 8.dp)
+                            )
+                            Text(
+                                uiState.error!!,
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.error
+                            )
+                        }
+                    }
+                    Spacer(modifier = Modifier.height(16.dp))
+                }
+
+                // Checkbox acceptation
+                AcceptanceCheckbox(
+                    text = "J'accepte les conditions d'utilisation et la politique de confidentialité",
+                    checked = acceptedTerms,
+                    onCheckedChange = { acceptedTerms = it },
+                    modifier = Modifier.fillMaxWidth()
+                )
+
+                Spacer(modifier = Modifier.height(24.dp))
+
+                // Bouton d'inscription
+                PremiumAuthButton(
+                    text = "S'inscrire maintenant",
+                    onClick = {
+                        if (password == confirmPassword && acceptedTerms) {
+                            viewModel.register(
+                                email = email,
+                                password = password,
+                                confirmPassword = confirmPassword,
+                                firstName = firstName,
+                                lastName = lastName,
+                                phone = phone,
+                                acceptedTerms = acceptedTerms
+                            )
+                        }
+                    },
+                    enabled = firstName.isNotBlank() &&
+                             lastName.isNotBlank() &&
+                             email.isNotBlank() &&
+                             phone.isNotBlank() &&
+                             password.isNotBlank() &&
+                             password == confirmPassword &&
+                             acceptedTerms &&
+                             !uiState.isLoading,
+                    loading = uiState.isLoading
+                )
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Lien vers connexion
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.Center,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "Vous avez déjà un compte ? ",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = if (isDarkTheme) Color(0xFFB0B0B0) else Color(0xFF616161)
+                    )
+
+                    TextButton(
+                        onClick = onBackClick,
+                        modifier = Modifier.padding(start = 4.dp)
+                    ) {
+                        Text(
+                            "Se connecter",
+                            color = MaterialTheme.colorScheme.primary,
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(8.dp))
             }
         }
     }
